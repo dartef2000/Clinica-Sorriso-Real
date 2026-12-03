@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clínica Dentária Sorriso Real — Medicina Dentária & Estética</title>
+    <style>
+        :root {
+            --teal: #0F766E;
+            --teal-dark: #115E59;
+            --teal-light: #F0FDFA;
+            --slate-dark: #0F172A;
+            --slate-text: #475569;
+            --bg-soft: #F8FAFC;
+            --border: #E2E8F0;
+            --white: #FFFFFF;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body { background: var(--white); color: var(--slate-dark); line-height: 1.6; }
+        a { text-decoration: none; color: inherit; }
+
+        /* Barra Agência */
+        .demo-bar { background: #0F172A; color: #CBD5E1; text-align: center; font-size: 12px; padding: 8px 16px; }
+        .demo-bar strong { color: #FFFFFF; }
+
+        /* Header e Menu 3 Traços */
+        header { position: sticky; top: 0; z-index: 100; background: rgba(255, 255, 255, 0.96); border-bottom: 1px solid var(--border); backdrop-filter: blur(8px); }
+        .nav-container { max-width: 1120px; margin: 0 auto; padding: 0 20px; height: 78px; display: flex; align-items: center; justify-content: space-between; }
+        .logo { display: flex; align-items: center; gap: 12px; }
+        .logo-badge { width: 42px; height: 42px; background: var(--teal); color: var(--white); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 17px; }
+        .logo-text strong { display: block; font-size: 18px; line-height: 1.1; color: var(--slate-dark); }
+        .logo-text span { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--teal); font-weight: 600; }
+
+        .nav-links { display: flex; align-items: center; gap: 26px; font-size: 14px; font-weight: 500; color: var(--slate-text); }
+        .nav-links a:hover { color: var(--teal); }
+        .btn-teal { background: var(--teal); color: var(--white); font-weight: 600; padding: 11px 22px; border-radius: 8px; transition: 0.2s; display: inline-block; }
+        .btn-teal:hover { background: var(--teal-dark); }
+
+        /* Botão Hambúrguer */
+        .hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 6px; }
+        .hamburger span { width: 26px; height: 2.5px; background: var(--slate-dark); border-radius: 2px; display: block; }
+        .mobile-drawer { display: none; flex-direction: column; background: var(--white); border-bottom: 1px solid var(--border); padding: 20px; gap: 16px; }
+        .mobile-drawer a { font-size: 16px; font-weight: 600; color: var(--slate-dark); padding: 6px 0; }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+        }
+
+        /* Hero */
+        .hero { background-image: linear-gradient(rgba(15, 23, 42, 0.68), rgba(15, 118, 110, 0.72)), url('capa.jpg'); background-size: cover; background-position: center; color: var(--white); padding: 95px 20px; text-align: center; }
+        .hero-inner { max-width: 780px; margin: 0 auto; }
+        .tag { display: inline-block; background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255, 255, 255, 0.4); color: var(--white); font-size: 11px; text-transform: uppercase; letter-spacing: 1.8px; padding: 5px 14px; border-radius: 20px; margin-bottom: 20px; font-weight: 700; }
+        .hero h1 { font-size: clamp(32px, 5vw, 50px); line-height: 1.15; margin-bottom: 18px; font-weight: 800; }
+        .hero p { font-size: 18px; color: #F1F5F9; margin-bottom: 32px; max-width: 600px; margin-inline: auto; }
+
+        /* Secções */
+        .section { max-width: 1120px; margin: 0 auto; padding: 80px 20px; }
+        .badge { display: inline-block; background: var(--teal-light); color: var(--teal); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; padding: 4px 12px; border-radius: 20px; margin-bottom: 10px; }
+        .section-title { font-size: 32px; color: var(--slate-dark); margin-bottom: 14px; font-weight: 800; }
+    </style>
+</head>
+<body>
+
+    <div class="demo-bar">
+        Site de Demonstração &bull; Desenvolvido por <strong>A Sua Agência Web</strong>
+    </div>
+
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <div class="logo-badge">SR</div>
+                <div class="logo-text">
+                    <strong>Sorriso Real</strong>
+                    <span>Medicina Dentária</span>
+                </div>
+            </a>
+
+            <nav class="nav-links">
+                <a href="#tratamentos">Tratamentos</a>
+                <a href="#clinica">A Clínica</a>
+                <a href="#equipa">Corpo Clínico</a>
+                <a href="#localizacao">Localização</a>
+                <a href="#consulta" class="btn-teal">Marcar Consulta</a>
+            </nav>
+
+            <button class="hamburger" id="menuBtn" onclick="toggleMenu()" aria-label="Abrir Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+
+        <div class="mobile-drawer" id="mobileMenu">
+            <a href="#tratamentos" onclick="closeMenu()">Tratamentos</a>
+            <a href="#clinica" onclick="closeMenu()">A Clínica</a>
+            <a href="#equipa" onclick="closeMenu()">Corpo Clínico</a>
+            <a href="#localizacao" onclick="closeMenu()">Horários & Localização</a>
+            <a href="#consulta" class="btn-teal" style="text-align: center;" onclick="closeMenu()">Marcar Consulta</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-inner">
+            <span class="tag">Tecnologia Digital &bull; Atendimento Humanizado</span>
+            <h1>Cuidamos do seu sorriso com rigor, conforto e confiança.</h1>
+            <p>Diagnóstico digital 3D, tratamentos sem dor e uma equipa dedicada à saúde oral de toda a família.</p>
+            <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
+                <a href="#consulta" style="display: inline-block; background: #FFFFFF; color: #0F766E; font-weight: 700; padding: 14px 28px; border-radius: 8px; font-size: 15px;">Agendar Avaliação</a>
+                <a href="#tratamentos" style="display: inline-block; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.45); color: #FFFFFF; font-weight: 600; padding: 14px 28px; border-radius: 8px; font-size: 15px;">Conhecer Tratamentos</a>
+            </div>
+        </div>
+    </section>
+    <!-- Secção Tratamentos -->
+    <section id="tratamentos" class="section" style="scroll-margin-top: 80px;">
+        <div style="text-align: center; max-width: 620px; margin: 0 auto 48px;">
+            <span class="badge">Especialidades</span>
+            <h2 class="section-title">Tratamentos Dentários</h2>
+            <p style="color: var(--slate-text);">Soluções completas de prevenção, reabilitação e estética dentária num único espaço.</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px;">
+            <div style="background: var(--bg-soft); padding: 28px; border-radius: 14px; border: 1px solid var(--border);">
+                <div style="width: 44px; height: 44px; background: var(--teal-light); color: var(--teal); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 800; margin-bottom: 16px;">01</div>
+                <h3 style="font-size: 19px; margin-bottom: 8px;">Implantologia Avançada</h3>
+                <p style="font-size: 14px; color: var(--slate-text);">Implantes dentários de titânio com planeamento digital 3D para recuperar dentes fixos com máxima segurança.</p>
+            </div>
+
+            <div style="background: var(--bg-soft); padding: 28px; border-radius: 14px; border: 1px solid var(--border);">
+                <div style="width: 44px; height: 44px; background: var(--teal-light); color: var(--teal); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 800; margin-bottom: 16px;">02</div>
+                <h3 style="font-size: 19px; margin-bottom: 8px;">Ortodontia & Alinhadores</h3>
+                <p style="font-size: 14px; color: var(--slate-text);">Alinhadores transparentes invisíveis e aparelhos modernos para alinhar o sorriso de forma discreta e rápida.</p>
+            </div>
+
+            <div style="background: var(--bg-soft); padding: 28px; border-radius: 14px; border: 1px solid var(--border);">
+                <div style="width: 44px; height: 44px; background: var(--teal-light); color: var(--teal); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 800; margin-bottom: 16px;">03</div>
+                <h3 style="font-size: 19px; margin-bottom: 8px;">Estética & Branqueamento</h3>
+                <p style="font-size: 14px; color: var(--slate-text);">Facetas em cerâmica ultrafinas e branqueamento clínico LED para um sorriso mais luminoso e natural.</p>
+            </div>
+
+            <div style="background: var(--bg-soft); padding: 28px; border-radius: 14px; border: 1px solid var(--border);">
+                <div style="width: 44px; height: 44px; background: var(--teal-light); color: var(--teal); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 800; margin-bottom: 16px;">04</div>
+                <h3 style="font-size: 19px; margin-bottom: 8px;">Higiene Oral & Prevenção</h3>
+                <p style="font-size: 14px; color: var(--slate-text);">Destartarização ultrassónica indolor, jato de bicarbonato e rastreio periódico para prevenir cáries.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Secção A Clínica -->
+    <section id="clinica" style="background: var(--bg-soft); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 80px 20px; scroll-margin-top: 80px;">
+        <div style="max-width: 1120px; margin: 0 auto;">
+            <div style="text-align: center; max-width: 620px; margin: 0 auto 48px;">
+                <span class="badge">Instalações</span>
+                <h2 class="section-title">Um Espaço Pensado no Seu Conforto</h2>
+                <p style="color: var(--slate-text);">Gabinetes equipados com tecnologia de ponta e um ambiente calmo para eliminar qualquer ansiedade.</p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;">
+                <div style="background: var(--white); border-radius: 14px; overflow: hidden; border: 1px solid var(--border);">
+                    <div style="height: 230px;"><img src="rececao.jpg" alt="Receção da Clínica" style="width: 100%; height: 100%; object-fit: cover;"></div>
+                    <div style="padding: 22px;">
+                        <h3 style="font-size: 18px; margin-bottom: 6px;">Receção Acolhedora</h3>
+                        <p style="font-size: 14px; color: var(--slate-text);">Atendimento pontual, sem esperas prolongadas e acompanhamento personalizado.</p>
+                    </div>
+                </div>
+
+                <div style="background: var(--white); border-radius: 14px; overflow: hidden; border: 1px solid var(--border);">
+                    <div style="height: 230px;"><img src="gabinete.jpg" alt="Gabinete Dentário" style="width: 100%; height: 100%; object-fit: cover;"></div>
+                    <div style="padding: 22px;">
+                        <h3 style="font-size: 18px; margin-bottom: 6px;">Gabinetes Modernos</h3>
+                        <p style="font-size: 14px; color: var(--slate-text);">Cadeiras ergonómicas, esterilização rigorosa e radiologia digital de baixa radiação.</p>
+                    </div>
+                </div>
+
+                <div style="background: var(--white); border-radius: 14px; overflow: hidden; border: 1px solid var(--border);">
+                    <div style="height: 230px;"><img src="scanner.jpg" alt="Tecnologia 3D" style="width: 100%; height: 100%; object-fit: cover;"></div>
+                    <div style="padding: 22px;">
+                        <h3 style="font-size: 18px; margin-bottom: 6px;">Scanner Intraoral 3D</h3>
+                        <p style="font-size: 14px; color: var(--slate-text);">Moldes digitais precisos em segundos, sem massas desconfortáveis na boca.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Secção Corpo Clínico & Avaliações -->
+    <section id="equipa" class="section" style="scroll-margin-top: 80px;">
+        <div style="text-align: center; max-width: 620px; margin: 0 auto 48px;">
+            <span class="badge">Equipa Médica</span>
+            <h2 class="section-title">Corpo Clínico Especializado</h2>
+            <p style="color: var(--slate-text);">4.9 ★ no Google (530+ avaliações de pacientes)</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px;">
+            <div style="background: var(--bg-soft); padding: 28px; border-radius: 14px; border: 1px solid var(--border); text-align: center;">
+                <div style="width: 64px; height: 64px; background: var(--teal); color: var(--white); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 19px; margin: 0 auto 16px;">MC</div>
+                <h3 style="font-size: 19px;">Dra. Mariana Costa</h3>
+                <span style="font-size: 12px; color: var(--teal); font-weight: 700; text-transform: uppercase;">Diretora Clínica &bull; Implantologia</span>
+                <p style="font-size: 14px; color: var(--slate-text); margin-top: 12px;">Cédula OMD nº 08412. Pós-graduada em Reabilitação Oral e Cirurgia Guiada.</p>
+            </div>
+
+            <div style="background: var(--bg-soft); padding: 28px; border-radius: 14px; border: 1px solid var(--border); text-align: center;">
+                <div style="width: 64px; height: 64px; background: var(--teal); color: var(--white); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 19px; margin: 0 auto 16px;">PA</div>
+                <h3 style="font-size: 19px;">Dr. Pedro Almeida</h3>
+                <span style="font-size: 12px; color: var(--teal); font-weight: 700; text-transform: uppercase;">Ortodontia Invisível</span>
+                <p style="font-size: 14px; color: var(--slate-text); margin-top: 12px;">Cédula OMD nº 09154. Especialista em alinhadores transparentes e ortodontia infantil.</p>
+            </div>
+
+            <div style="background: var(--bg-soft); padding: 28px; border-radius: 14px; border: 1px solid var(--border); text-align: center;">
+                <div style="width: 64px; height: 64px; background: var(--teal); color: var(--white); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 19px; margin: 0 auto 16px;">IS</div>
+                <h3 style="font-size: 19px;">Dra. Inês Sousa</h3>
+                <span style="font-size: 12px; color: var(--teal); font-weight: 700; text-transform: uppercase;">Estética & Endodontia</span>
+                <p style="font-size: 14px; color: var(--slate-text); margin-top: 12px;">Cédula OMD nº 10289. Dedicada à harmonização do sorriso e dentisteria estética.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Secção Marcação de Consulta & Localização -->
+    <section id="consulta" style="background: var(--slate-dark); color: var(--white); padding: 80px 20px; scroll-margin-top: 80px;">
+        <div style="max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 48px;">
+            
+            <div style="background: #1E293B; padding: 36px; border-radius: 16px; border: 1px solid #334155;">
+                <span style="color: #5EEAD4; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px;">Agendamento Rápido</span>
+                <h2 style="font-size: 28px; margin: 6px 0 8px;">Marcar Consulta</h2>
+                <p style="color: #94A3B8; font-size: 14px; margin-bottom: 24px;">A nossa receção entra em contacto para confirmar a hora exata.</p>
+
+                <form id="dentalForm" onsubmit="confirmarConsulta(event)" style="display: flex; flex-direction: column; gap: 16px;">
+                    <div>
+                    <div>
+                        <label style="display: block; font-size: 12px; font-weight: 700; text-transform: uppercase; color: #94A3B8; margin-bottom: 6px;">Nome do Paciente</label>
+                        <input type="text" required placeholder="Ex: Ana Rodrigues" style="width: 100%; background: #0F172A; border: 1px solid #334155; border-radius: 8px; padding: 12px; color: #FFFFFF;">
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                        <div>
+                            <label style="display: block; font-size: 12px; font-weight: 700; text-transform: uppercase; color: #94A3B8; margin-bottom: 6px;">Especialidade</label>
+                            <select style="width: 100%; background: #0F172A; border: 1px solid #334155; border-radius: 8px; padding: 12px; color: #FFFFFF;">
+                                <option>Consulta de Avaliação</option>
+                                <option>Higiene Oral / Limpeza</option>
+                                <option>Implantes Dentários</option>
+                                <option>Aparelho / Alinhadores</option>
+                                <option>Urgência Dentária</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label style="display: block; font-size: 12px; font-weight: 700; text-transform: uppercase; color: #94A3B8; margin-bottom: 6px;">Data Preferida</label>
+                            <input type="date" required style="width: 100%; background: #0F172A; border: 1px solid #334155; border-radius: 8px; padding: 12px; color: #FFFFFF;">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label style="display: block; font-size: 12px; font-weight: 700; text-transform: uppercase; color: #94A3B8; margin-bottom: 6px;">Telemóvel</label>
+                        <input type="tel" required placeholder="912 345 678" style="width: 100%; background: #0F172A; border: 1px solid #334155; border-radius: 8px; padding: 12px; color: #FFFFFF;">
+                    </div>
+
+                    <button type="submit" class="btn-teal" style="border: none; padding: 14px; font-size: 15px; cursor: pointer; margin-top: 8px; width: 100%;">Pedir Marcação de Consulta</button>
+                </form>
+
+                <div id="msgDentalSucesso" style="display: none; margin-top: 16px; padding: 14px; background: rgba(15, 118, 110, 0.25); border: 1px solid #14B8A6; color: #99F6E4; border-radius: 8px; font-size: 14px;">
+                    <strong>Pedido enviado!</strong> Demonstração interativa para portfólio.
+                </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; justify-content: center; gap: 24px;">
+                <div>
+                    <span style="color: #5EEAD4; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px;">Onde Estamos</span>
+                    <h3 id="localizacao" style="font-size: 32px; margin-top: 4px; scroll-margin-top: 100px;">Contactos & Horário</h3>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 16px; color: #CBD5E1;">
+                    <p><strong style="color: #FFFFFF; display: block;">Morada:</strong> Alameda Dr. Alfredo Pimenta, nº 64, 1º Esq.</p>
+                    <p><strong style="color: #FFFFFF; display: block;">Telefone:</strong> +351 253 222 333</p>
+                    <div>
+                        <strong style="color: #FFFFFF; display: block; margin-bottom: 6px;">Horário da Clínica:</strong>
+                        <ul style="list-style: none; color: #94A3B8; font-size: 14px; display: flex; flex-direction: column; gap: 4px;">
+                            <li>Segunda a Sexta: 09h00 – 19h30</li>
+                            <li>Sábado: 09h00 – 13h00</li>
+                            <li style="color: #5EEAD4; font-weight: 600; margin-top: 4px;">Urgências dentárias mediante contacto telefónico</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div style="padding-top: 8px;">
+                    <a href="https://whatsapp.com." target="_blank" style="display: inline-block; background: #25D366; color: #0F172A; font-weight: 700; padding: 14px 28px; border-radius: 8px; font-size: 15px;">Marcar via WhatsApp</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer style="background: #020617; color: #64748B; text-align: center; padding: 28px 20px; font-size: 13px; border-top: 1px solid #1E293B;">
+        <p>&copy; 2026 Clínica Dentária Sorriso Real. Registo ERS E148920. Todos os direitos reservados.</p>
+        <p style="margin-top: 6px; color: #94A3B8;">Website demonstrativo criado por <strong style="color: #FFFFFF;">A Sua Agência Web</strong></p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('mobileMenu');
+            if (menu.style.display === 'flex') {
+                menu.style.display = 'none';
+            } else {
+                menu.style.display = 'flex';
+            }
+        }
+        function closeMenu() {
+            document.getElementById('mobileMenu').style.display = 'none';
+        }
+        function confirmarConsulta(e) {
+            e.preventDefault();
+            document.getElementById('dentalForm').reset();
+            document.getElementById('msgDentalSucesso').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
